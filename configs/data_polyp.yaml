@@ -1,0 +1,116 @@
+# PolipSegmentasyonu - Çok Merkezli Büyük Klinik Veri Seti Yapılandırması
+seed: 42
+img_size: 512
+val_ratio: 0.2
+
+# ImageNet normalizasyon istatistikleri
+normalize:
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+# Eğitim ve doğrulama veri setleri (proje köküne göre göreceli)
+# mask_type: positive (tümü polip), negative (tümü siyah/0 maske), mixed (pozitif + negatif kareler)
+# stride: video kare setlerinde ardışık benzer kareleri dengelemek için eğitim alt örnekleme adımı
+# train_only: yalnızca eğitim kümesinde kullanılır (doğrulama sızıntısını önlemek için)
+datasets:
+  kvasir_seg:
+    label: Kvasir-SEG
+    images: data/raw/Kvasir-SEG/images
+    masks: data/raw/Kvasir-SEG/masks
+    mask_type: positive
+    stride: 1
+    train_only: false
+  cvc_clinicdb:
+    label: CVC-ClinicDB
+    images: data/raw/CVC-ClinicDB/images
+    masks: data/raw/CVC-ClinicDB/masks
+    mask_type: positive
+    stride: 1
+    train_only: false
+  bkai_neopolyp:
+    label: BKAI-NeoPolyp
+    images: data/raw/BKAI-NeoPolyp/images
+    masks: data/raw/BKAI-NeoPolyp/masks
+    mask_type: positive
+    stride: 1
+    train_only: false
+  cvc_colondb:
+    label: CVC-ColonDB
+    images: data/raw/CVC-ColonDB/images
+    masks: data/raw/CVC-ColonDB/masks
+    mask_type: positive
+    stride: 1
+    train_only: false
+  etis_larib:
+    label: ETIS-Larib
+    images: data/raw/ETIS-Larib/images
+    masks: data/raw/ETIS-Larib/masks
+    mask_type: positive
+    stride: 1
+    train_only: false
+  cvc_300:
+    label: CVC-300
+    images: data/raw/CVC-300/images
+    masks: data/raw/CVC-300/masks
+    mask_type: positive
+    stride: 1
+    train_only: false
+  edd2020_polyp:
+    label: EDD2020-Polyp
+    images: data/raw/EDD2020-Polyp/images
+    masks: data/raw/EDD2020-Polyp/masks
+    mask_type: positive
+    stride: 1
+    train_only: false
+  non_polyp:
+    label: NonPolyp
+    images: data/raw/NonPolyp/images
+    masks: data/raw/NonPolyp/masks
+    mask_type: negative
+    stride: 1
+    train_only: false
+  polypgen_2021:
+    label: PolypGen2021
+    images: data/raw/PolypGen2021/images
+    masks: data/raw/PolypGen2021/masks
+    mask_type: mixed
+    stride: 1
+    train_only: false
+  polypdb:
+    label: PolypDB
+    images: data/raw/PolypDB/images
+    masks: data/raw/PolypDB/masks
+    mask_type: positive
+    stride: 1
+    train_only: false
+  polypgen_video:
+    label: PolypGen-Video
+    images: data/raw/PolypGen-Video/images
+    masks: data/raw/PolypGen-Video/masks
+    mask_type: mixed
+    stride: 2
+    train_only: false
+  polypgen_negatives:
+    label: PolypGen-Negatives
+    images: data/raw/PolypGen-Negatives/images
+    masks: data/raw/PolypGen-Negatives/masks
+    mask_type: negative
+    stride: 4
+    train_only: false
+  cpd1k:
+    label: CPD1K
+    images: data/raw/CPD1K/images
+    masks: data/raw/CPD1K/masks
+    mask_type: positive
+    stride: 1
+    train_only: false
+  sun_seg_merged:
+    label: SUN-SEG-Merged
+    images: data/raw/SUN-SEG-Merged/images
+    masks: data/raw/SUN-SEG-Merged/masks
+    mask_type: mixed
+    stride: 5
+    train_only: true
+
+# Ham EDD2020 arşivi (kaynak)
+edd2020_dir: data/raw/EDD2020

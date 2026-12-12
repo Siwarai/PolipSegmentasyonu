@@ -1,0 +1,26 @@
+# PolipSegmentasyonu - Swin-UNet Eğitim Yapılandırması (RTX 4050 6 GB VRAM uyumlu)
+seed: 42
+model:
+  name: swin_unet
+  encoder: swin_tiny_patch4_window7_224
+  pretrained: true
+  in_channels: 3
+  num_classes: 1
+
+training:
+  img_size: 512
+  epochs: 50
+  batch_size: 4
+  num_workers: 4
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  loss: bce_dice
+  amp: true
+  channels_last: true
+  early_stop_patience: 10
+
+paths:
+  data_config: configs/data_polyp.yaml
+  weights_dir: runs/weights
+  logs_dir: runs/logs
+  database_path: database/polip_kayitlari.db

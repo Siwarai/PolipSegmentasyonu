@@ -1,0 +1,17 @@
+# PolipSegmentasyonu - Python Bağımlılıkları
+# Zayıf bağlantılarda önerilen kurulum:
+#   pip install --default-timeout=1000 --retries 10 torch torchvision --index-url https://download.pytorch.org/whl/cu124
+#   pip install --default-timeout=1000 --retries 10 -r requirements.txt
+
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+timm==1.0.32
+albumentations==2.0.8
+opencv-python==5.1.0.95
+PyYAML==6.0.4
+tqdm==4.70.1
+gradio==6.33.0
+ultralytics==8.4.234
+pillow==13.0.0
+numpy==2.5.4

@@ -1,0 +1,6 @@
+﻿.venv/
+__pycache__/
+*.pyc
+data/raw/
+runs/weights/*.pt
+.DS_Store
