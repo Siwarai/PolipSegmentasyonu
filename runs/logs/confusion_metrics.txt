@@ -1,0 +1,30 @@
+====================================================================
+  PolipSegmentasyonu — Piksel Bazlı Confusion Matrix ve Metrikler   
+====================================================================
+Model Ağırlığı      : runs/weights/best.pt
+Doğrulama Görüntüsü : 2,457 adet (512x512)
+Toplam Piksel       : 644,087,808
+Eşik (Threshold)    : 0.50
+Değerlendirme Süresi: 128.86 sn
+
+--- Piksel Bazlı Confusion Matrix ---
+Bileşen                    |   Piksel Sayısı |  Toplam Oran
+------------------------------------------------------------
+TN (Doğru Negatif / Arka Plan) |     594,568,337 |     92.3117%
+FP (Yanlış Pozitif)        |       2,646,173 |      0.4108%
+FN (Yanlış Negatif)        |       3,937,007 |      0.6113%
+TP (Doğru Pozitif / Polip) |      42,936,291 |      6.6662%
+------------------------------------------------------------
+TOPLAM                     |     644,087,808 |    100.0000%
+
+--- Piksel Bazlı Değerlendirme Metrikleri ---
+Metrik                   |  Değer (0-1) |  Yüzde (%)
+------------------------------------------------------
+Precision                |     0.941948 |     94.19%
+Recall (Sensitivity)     |     0.916007 |     91.60%
+Specificity              |     0.995569 |     99.56%
+F1-Score                 |     0.928796 |     92.88%
+Accuracy                 |     0.989779 |     98.98%
+Dice (Global Piksel)     |     0.928796 |     92.88%
+IoU (Global Piksel)      |     0.867059 |     86.71%
+------------------------------------------------------
