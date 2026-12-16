@@ -1,0 +1,21 @@
+================================================================================
+  PolipSegmentasyonu — Swin-UNet Çıkarım Performans Benchmark Raporu            
+================================================================================
+Donanım (GPU)            : NVIDIA GeForce RTX 4050 Laptop GPU (6.00 GB VRAM)
+PyTorch / CUDA Sürümü    : PyTorch 2.6.0+cu124 | CUDA 12.4
+Model / Kodlayıcı        : swin_unet (swin_tiny_patch4_window7_224)
+Ağırlık Dosyası          : runs/weights/best.pt (131.94 MB)
+Toplam Parametre Sayısı  : 34,565,875 (34.57 M)
+Eğitilebilir Parametre   : 34,565,875 (34.57 M)
+Girdi Boyutu / Düzen     : (1, 3, 512, 512) | channels_last=True
+Ölçüm Protokolü          : 20 warm-up + 100 senkronize iterasyon
+
+Mod          | Ort. Gecikme (ms) |   Std (ms) |   P95 (ms) |       FPS |  Peak VRAM (MB)
+----------------------------------------------------------------------------------------
+FP32         |             44.05 |       3.69 |      48.24 |     22.70 |          315.26
+AMP FP16     |             32.33 |       8.18 |      44.54 |     30.93 |          333.90
+----------------------------------------------------------------------------------------
+AMP FP16 Hız Kazancı     : 1.36x daha yüksek FPS (Gecikmede %26.6 azalma)
+AMP FP16 VRAM Farkı      : +18.64 MB (%+5.9 — batch=1 çıkarımda autocast FP16 ağırlık önbelleği)
+NFR-04 (< 1000 ms) Durum : BAŞARILI (FP32: 44.05 ms, AMP FP16: 32.33 ms)
+================================================================================
