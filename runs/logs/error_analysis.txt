@@ -1,0 +1,27 @@
+==================================================================================================
+  PolipSegmentasyonu — Doğrulama Seti Hata Analizi (En İyi 4 & En Zor 4 Pozitif Örnek)           
+==================================================================================================
+Model Ağırlığı          : runs/weights/best.pt
+Eşik (Threshold)        : 0.50
+Pozitif Doğrulama Sayısı: 2,116 görüntü
+Değerlendirme Süresi    : 110.32 sn
+Pozitif Ort. Dice / Std : 0.9057 ± 0.1598 (Medyan: 0.9550)
+Pozitif Ort. IoU / Std  : 0.8531 ± 0.1777 (Medyan: 0.9138)
+Skor Dağılımı           : Dice >= 0.90: 1,666 (%78.7) | Dice >= 0.80: 1,924 (%90.9) | Dice < 0.50: 68 (%3.2)
+
+--- En Yüksek Skorlu 4 Pozitif Örnek ---
+Sıra  | Veri Seti        | Dosya Adı                          |    Dice |     IoU |   GT % | Tahm %
+------------------------------------------------------------------------------------------------
+#1    | PolypDB          | Simula_WLI_e88cba97-9157-42ce-8... |  0.9947 |  0.9894 |  35.26 |  35.33
+#2    | BKAI-NeoPolyp    | a9218697283baa3657e4314fe384eb2... |  0.9941 |  0.9882 |   6.15 |   6.14
+#3    | BKAI-NeoPolyp    | f95b204727fdcfa030228a69b99df08... |  0.9935 |  0.9871 |  45.91 |  45.45
+#4    | PolypDB          | Simula_WLI_97a902d1-436e-4220-9... |  0.9933 |  0.9868 |  18.28 |  18.22
+
+--- En Düşük Skorlu (Zor / Hatalı) 4 Pozitif Örnek ---
+Sıra  | Veri Seti        | Dosya Adı                          |    Dice |     IoU |   GT % | Tahm %
+------------------------------------------------------------------------------------------------
+#1    | PolypGen-Video   | seq19_52.jpg                       |  0.0000 |  0.0000 |   0.78 |  47.55
+#2    | PolypGen2021     | C4_31_endocv2021_positive_251.jpg  |  0.0000 |  0.0000 |  10.69 |   1.62
+#3    | PolypGen-Video   | seq20_29.jpg                       |  0.0000 |  0.0000 |   9.40 |   0.00
+#4    | PolypGen2021     | C4_35_endocv2021_negative_1027.jpg |  0.0000 |  0.0000 |   7.22 |   0.00
+------------------------------------------------------------------------------------------------
